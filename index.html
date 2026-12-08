@@ -197,7 +197,7 @@ table.cs-table em{color:var(--muted)}
 .hd-person img{width:76px;height:76px;flex:0 0 76px;border-radius:50%;object-fit:cover}
 .hd-person .am-c{flex-direction:row}
 .hd-role{font-size:11.5px;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}
-@media(max-width:640px){.hd-person{align-items:flex-start}.hd-person img{width:60px;height:60px;flex-basis:60px}.hd-person .am-c{flex-direction:column;font-size:13px}.hd-person .am-c span{white-space:nowrap}}
+@media(max-width:640px){.hd-person{align-items:flex-start}.hd-person img{width:60px;height:60px;flex-basis:60px}.hd-person .am-c{flex-direction:column;font-size:13px}.hd-person .am-c span{overflow-wrap:anywhere}}
 .act{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow)}
 .act-h{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:0 0 4px}
 .act-h h3{margin:0;font-size:17px}.act-h .chk{font-size:12px;font-weight:700;color:var(--muted);background:#f1f3f6;border-radius:999px;padding:2px 10px}
@@ -222,7 +222,7 @@ table.cs-table em{color:var(--muted)}
 .nw-t a{font-weight:600;color:var(--accent)}
 .nw-note{font-size:13px;color:var(--muted);margin:14px 0 0}
 .nw-empty{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;color:var(--muted);margin:0}
-@media(max-width:700px){.nw-list li{grid-template-columns:1fr;padding:12px 14px}}
+@media(max-width:700px){.nw-list li{grid-template-columns:1fr;padding:12px 14px}.nw-l{padding:6px 0;min-height:32px}}
 .hd-search{display:flex;gap:8px;margin:16px 0 6px}
 .hd-search input{flex:1 1 auto;min-width:0;font:inherit;font-size:15px;padding:11px 16px;border:2px solid #e0662b;border-radius:999px;background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
 .hd-search input:focus{outline:3px solid rgba(224,102,43,.30);outline-offset:1px}
@@ -230,7 +230,7 @@ table.cs-table em{color:var(--muted)}
 .hd-search button:hover{background:#2a323c}
 .hd-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hd-search-note{font-size:12.5px;color:var(--muted);margin:0 4px 18px}
-@media(max-width:480px){.hd-search button{padding:0 16px}.hv-search{flex-wrap:wrap}.hv-search input{flex:1 1 100%}.hv-search button{flex:1 1 100%;padding:12px 16px}}
+@media(max-width:480px){.hd-search{flex-wrap:wrap}.hd-search input{flex:1 1 100%}.hd-search button{flex:1 1 100%;padding:12px 16px}}
 .site-ft{margin:26px 0 0;padding:16px 20px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
 .site-ft .ft-in{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;font-size:14px}
 .site-ft strong{font-size:14px;margin-right:2px}
@@ -280,6 +280,25 @@ table.tr-table:not(.hd-ct) td[data-l],table.tr-table:not(.hd-ct) td[data-l]:last
 .maintabs.open{display:flex}
 .maintabs .maintab{display:block;width:100%;margin:0;padding:12px 12px;font-size:15px;text-align:left;border:0;border-radius:8px;white-space:normal}
 .maintabs .maintab.active{background:#eef3ff;color:var(--ink)}
+}
+@media(max-width:640px){
+a[href^="tel:"],a[href^="mailto:"]{display:inline-block;padding:9px 0}
+.kv .v a,.note a,td a[href^="mailto:"],td a[href^="tel:"]{padding:0}
+.site-ft .ft-more{padding:10px 0}
+.dhero .dt .eyebrow,.am .region,.hd-role,table.cs-table thead th,table.tr-table th,#aiassistent .ai-tag,#aiassistent .q span,#aiassistent .side strong,#aiassistent .ai-sent,#aiassistent .ai-keer-tag{font-size:12px}
+a.cta{display:inline-block;padding-top:9px;padding-bottom:9px}
+}
+@media(max-width:380px){
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid.tool-grid{grid-template-columns:1fr}
+.tile{min-width:0}
+.hd-person{gap:12px;padding:14px}
+}
+.grid>*{min-width:0}
+@media(max-width:640px){
+.card:has(>p.todo){display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;padding:11px 14px;min-width:0}
+.card:has(>p.todo) h3{margin:0;min-width:0}
+.card:has(>p.todo) .todo{font-size:13px}
 }
 .hd-intro{font-size:15px;color:var(--muted);margin:0 0 4px}
 .hd-steps{display:flex;flex-direction:column;gap:10px;margin:0 0 8px}
@@ -3217,6 +3236,8 @@ Ik verwacht: dat Fin vertelt welk veld ik moet aanpassen, of dat ik word doorver
 <script>
 var SLUGS = ["a-s-r", "abn-amro", "allianz", "argenta", "asn-bank", "attens-hypotheken", "bijbouwe", "build-finance", "bunq", "centraal-beheer", "clarian-wonen", "de-nederlandse", "florius", "groene-hart-hypotheken", "handelsbanken", "hollandwoont", "impact-hypotheken", "ing", "iqwoon", "jens", "knab", "lloyds-bank", "merius", "munt-hypotheken", "nationale-waarborg", "nationale-nederlanden", "nibc", "obvion", "orange-credit", "rabobank", "robuust", "socio-hypotheek", "solidbriq", "syntrus-achmea", "triodos-bank", "tulp-hypotheken", "venn-hypotheken", "vista-hypotheken", "impact-opleidingen", "bureau-dfo", "missing-piece", "formulieren"];
 function showLender(slug){
+  var act=document.querySelector('#maintabs .maintab.active');
+  if(act&&act.id!=='tab-basis-btn') showMainTab('basis');
   document.getElementById('overview').style.display='none';
   var det=document.getElementById('detail'); det.style.display='block';
   SLUGS.forEach(function(s){var el=document.getElementById('d-'+s); if(el) el.style.display=(s===slug?'block':'none');});
