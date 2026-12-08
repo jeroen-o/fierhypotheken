@@ -244,6 +244,16 @@ table.cs-table em{color:var(--muted)}
 .tile-tool .tl-wm span{color:var(--accent)}
 .tile-tool .tl-desc{margin:0;font-size:13.5px;color:var(--muted);line-height:1.45}
 @media(max-width:560px){.tool-grid{grid-template-columns:1fr}}
+@media(max-width:640px){
+.hd-ct{min-width:0!important}
+.hd-ct thead{display:none}
+.hd-ct,.hd-ct tbody,.hd-ct tr,.hd-ct td{display:block;width:100%}
+.hd-ct tr{padding:12px 16px;border-bottom:1px solid var(--line)}
+.hd-ct tr:last-child{border-bottom:0}
+.hd-ct td{border:0!important;padding:3px 0!important;white-space:normal!important;overflow-wrap:anywhere}
+.hd-ct td:first-child{font-weight:800;margin-bottom:2px}
+.hd-ct td[data-l]::before{content:attr(data-l);display:inline-block;min-width:88px;color:var(--muted);font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+}
 .hd-intro{font-size:15px;color:var(--muted);margin:0 0 4px}
 .hd-steps{display:flex;flex-direction:column;gap:10px;margin:0 0 8px}
 .hd-step{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);
@@ -2763,11 +2773,11 @@ color:var(--ink);text-decoration:none;box-shadow:var(--shadow)}
 
     <div class="hd-track" id="hd-contact">Contactgegevens</div>
     <div class="tr-tablewrap">
-      <table class="tr-table">
+      <table class="tr-table hd-ct">
         <thead><tr><th>Onderwerp</th><th>E-mail</th><th>Telefoon</th></tr></thead>
         <tbody>
-          <tr><td>Premium Advies (ASN)</td><td><a href="mailto:asn-support@blinqx.tech">asn-support@blinqx.tech</a></td><td><a href="tel:+31851060611">085 106 06 11</a></td></tr>
-          <tr><td>Premium eBlinqx (ASN)</td><td><a href="mailto:asn-support@blinqx.tech">asn-support@blinqx.tech</a></td><td><a href="tel:+31851060612">085 106 06 12</a></td></tr>
+          <tr><td>Premium Advies (ASN)</td><td data-l="E-mail"><a href="mailto:asn-support@blinqx.tech">asn-support@blinqx.tech</a></td><td data-l="Telefoon"><a href="tel:+31851060611">085 106 06 11</a></td></tr>
+          <tr><td>Premium eBlinqx (ASN)</td><td data-l="E-mail"><a href="mailto:asn-support@blinqx.tech">asn-support@blinqx.tech</a></td><td data-l="Telefoon"><a href="tel:+31851060612">085 106 06 12</a></td></tr>
           <tr><td>Website Blinqx Support</td><td colspan="2"><a href="https://support-eblinqx-connect.nl/contact/" target="_blank" rel="noopener">support-eblinqx-connect.nl/contact</a> &middot; kennisbank, releasenotes en actuele contactgegevens</td></tr>
         </tbody>
       </table>
