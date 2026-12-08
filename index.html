@@ -252,7 +252,34 @@ table.cs-table em{color:var(--muted)}
 .hd-ct tr:last-child{border-bottom:0}
 .hd-ct td{border:0!important;padding:3px 0!important;white-space:normal!important;overflow-wrap:anywhere}
 .hd-ct td:first-child{font-weight:800;margin-bottom:2px}
-.hd-ct td[data-l]::before{content:attr(data-l);display:inline-block;min-width:88px;color:var(--muted);font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.hd-ct td[data-l]{position:relative;padding-left:92px!important}
+.hd-ct td[data-l]::before{content:attr(data-l);position:absolute;left:0;top:4px;color:var(--muted);font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+}
+@media(max-width:640px){
+table.tr-table:not(.hd-ct){min-width:0}
+.tr-table:not(.hd-ct) thead{display:none}
+.tr-table:not(.hd-ct),.tr-table:not(.hd-ct) tbody,.tr-table:not(.hd-ct) tr,.tr-table:not(.hd-ct) td{display:block;width:100%}
+.tr-table:not(.hd-ct) tr{padding:12px 16px;border-bottom:1px solid var(--line)}
+.tr-table:not(.hd-ct) tr:last-child{border-bottom:0}
+.tr-table:not(.hd-ct) td,table.tr-table:not(.hd-ct) td:last-child{border:0;padding-top:3px;padding-bottom:3px;padding-right:0;white-space:normal;overflow-wrap:anywhere}
+.tr-table:not(.hd-ct) td:first-child{padding-left:0}
+table.tr-table:not(.hd-ct) td[data-l],table.tr-table:not(.hd-ct) td[data-l]:last-child{padding-left:92px}
+.tr-table:not(.hd-ct) td:first-child{font-weight:800;margin-bottom:2px}
+.tr-table:not(.hd-ct) td[data-l]{position:relative;padding-left:92px}
+.tr-table:not(.hd-ct) td[data-l]::before{content:attr(data-l);position:absolute;left:0;top:4px;color:var(--muted);font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.tr-table:not(.hd-ct) tbody tr:hover td{background:none}
+}
+.mmenu-btn{display:none}
+@media(max-width:640px){
+.mmenu-btn{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 6px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:var(--shadow);font:inherit;font-size:15px;font-weight:800;color:var(--ink);cursor:pointer;text-align:left}
+.mmenu-btn svg{width:22px;height:22px;flex:0 0 22px}
+.mmenu-btn .mm-label{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mmenu-btn .mm-car{flex:0 0 auto;font-size:12px;color:var(--muted);transition:transform .15s}
+.mmenu-btn[aria-expanded="true"] .mm-car{transform:rotate(180deg)}
+.maintabs{display:none;flex-direction:column;gap:2px;margin:0 0 14px;padding:6px;border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:var(--shadow);overflow:visible}
+.maintabs.open{display:flex}
+.maintabs .maintab{display:block;width:100%;margin:0;padding:12px 12px;font-size:15px;text-align:left;border:0;border-radius:8px;white-space:normal}
+.maintabs .maintab.active{background:#eef3ff;color:var(--ink)}
 }
 .hd-intro{font-size:15px;color:var(--muted);margin:0 0 4px}
 .hd-steps{display:flex;flex-direction:column;gap:10px;margin:0 0 8px}
@@ -355,7 +382,11 @@ color:var(--ink);text-decoration:none;box-shadow:var(--shadow)}
 </style></head>
 <body>
 <div class="wrap">
-  <div class="maintabs">
+  <button class="mmenu-btn" id="mmenu-btn" type="button" aria-expanded="false" aria-controls="maintabs" aria-label="Menu openen of sluiten">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    <span class="mm-label" id="mm-label">Geldverstrekkers</span><span class="mm-car" aria-hidden="true">&#9660;</span>
+  </button>
+  <div class="maintabs" id="maintabs">
     <button class="maintab active" id="tab-basis-btn" onclick="showMainTab('basis')" type="button">Geldverstrekkers</button>
     <button class="maintab" id="tab-elearning-btn" onclick="showMainTab('elearning')" type="button">E-learning</button>
     <button class="maintab" id="tab-trainingsdata-btn" onclick="showMainTab('trainingsdata')" type="button">Trainingsdata</button>
@@ -375,7 +406,7 @@ color:var(--ink);text-decoration:none;box-shadow:var(--shadow)}
       </div>
       <a class="ctabtn" href="#helpdesk" onclick="showMainTab('helpdesk');var c=document.getElementById('hd-contact');if(c)c.scrollIntoView({block:'start'});return false;">
         <svg viewBox="0 0 24 24" fill="none" stroke="#12151a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 13v-2a8 8 0 0 1 16 0v2"/><path d="M4 13h3v5H5a1 1 0 0 1-1-1v-4zM17 13h3v4a1 1 0 0 1-1 1h-2v-5z"/><path d="M6 18v1a2 2 0 0 0 2 2h4"/></svg>
-        <span>eBLINQX contact →</span>
+        <span>Helpdesk en contact →</span>
       </a>
     </header>
     <form class="hd-search hv-search" id="hv-search" action="https://acception.nl/" method="get" target="_blank" rel="noopener" role="search">
@@ -3270,6 +3301,7 @@ function showMainTab(tab){
     basisBtn.classList.add('active');
     showOverview();
   }
+  try{syncMenu();}catch(e){}
   window.scrollTo(0,0);
 }
 (function(){
@@ -3343,5 +3375,23 @@ function buildNieuws(){
 document.getElementById('hd-search').addEventListener('submit',function(e){
   if(!document.getElementById('hd-q').value.trim()){e.preventDefault();window.open('https://support-eblinqx-connect.nl/index.html','_blank','noopener');}
 });
+function syncMenu(){
+  var a=document.querySelector('#maintabs .maintab.active'), l=document.getElementById('mm-label');
+  if(a&&l) l.textContent=a.textContent.trim();
+  var m=document.getElementById('maintabs'), b=document.getElementById('mmenu-btn');
+  if(m) m.classList.remove('open'); if(b) b.setAttribute('aria-expanded','false');
+}
+(function(){
+  var b=document.getElementById('mmenu-btn'), m=document.getElementById('maintabs');
+  b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});
+  document.addEventListener('click',function(e){if(m.classList.contains('open')&&!m.contains(e.target)&&e.target!==b)syncMenu();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open')){syncMenu();b.focus();}});
+  syncMenu();
+  // labels voor de gestapelde tabellen op mobiel
+  document.querySelectorAll('table.tr-table').forEach(function(t){
+    var h=Array.prototype.map.call(t.querySelectorAll('thead th'),function(x){return x.textContent.trim();});
+    t.querySelectorAll('tbody tr').forEach(function(r){Array.prototype.forEach.call(r.children,function(td,i){if(i>0&&h[i]&&!td.hasAttribute('data-l')&&!td.hasAttribute('colspan'))td.setAttribute('data-l',h[i]);});});
+  });
+})();
 </script>
 </body></html>
