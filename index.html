@@ -213,7 +213,6 @@ table.cs-table em{color:var(--muted)}
 .act-empty{font-size:14px;color:var(--muted);margin:0}
 .act-disc{font-size:12px;color:var(--muted);margin:14px 0 0;padding-top:10px;border-top:1px solid var(--line)}
 @media(max-width:640px){.act{padding:14px}.act-grid{grid-template-columns:1fr}.act-news li{flex-direction:column;gap:0}.act-news time{flex-basis:auto}}
-.newbadge{position:absolute;top:10px;right:10px;background:#ffcd00;color:#1d2632;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;pointer-events:none}
 .nw-list{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
 .nw-list li{display:grid;grid-template-columns:118px 170px minmax(0,1fr);gap:4px 16px;align-items:baseline;padding:12px 18px;border-bottom:1px solid var(--line);font-size:14.5px}
 .nw-list li:last-child{border-bottom:0}
@@ -3333,13 +3332,6 @@ function buildNieuws(){
     var u2=document.createElement('ul');u2.className='nw-list';undated.forEach(function(n){u2.appendChild(row(n));});box.appendChild(u2);
   }
 }
-(function(){
-  var seen={};
-  collectNieuws().forEach(function(n){if(n.date&&nwDays(n.date)<=14)seen[n.slug]=1;});
-  document.querySelectorAll('.tile[data-slug]').forEach(function(t){
-    if(seen[t.getAttribute('data-slug')]){var b=document.createElement('span');b.className='newbadge';b.textContent='Nieuw';t.appendChild(b);}
-  });
-})();
 document.getElementById('hd-search').addEventListener('submit',function(e){
   if(!document.getElementById('hd-q').value.trim()){e.preventDefault();window.open('https://support-eblinqx-connect.nl/index.html','_blank','noopener');}
 });
