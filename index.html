@@ -28,6 +28,13 @@ a{color:var(--accent);text-decoration:none;font-weight:600}a:hover{text-decorati
 padding:24px 26px;color:#fff;box-shadow:var(--shadow);position:relative;overflow:hidden}
 .tophero{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .tophero .htxt{flex:1 1 320px}
+.hero-offer{flex:1 1 100%;display:flex;gap:14px;align-items:flex-start;margin-top:4px;padding:14px 16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,212,0,.45);border-radius:12px;position:relative;z-index:1}
+.hero-offer .ho-ic{flex:0 0 38px;height:38px;border-radius:50%;background:#ffd400;display:flex;align-items:center;justify-content:center}
+.hero-offer .ho-ic svg{width:20px;height:20px}
+.hero-offer strong{display:block;font-size:15px;color:#ffd400;margin-bottom:3px}
+.hero-offer p{margin:0;font-size:13.5px;line-height:1.5;color:#e8ecf1}
+.hero-offer .ho-free{margin-top:6px;font-weight:700;color:#fff}
+.hero-offer a{color:#ffd400;font-weight:700;text-decoration:underline;text-underline-offset:2px}
 .ctabtn{position:relative;z-index:1;display:inline-flex;align-items:center;gap:12px;background:#ffd400;color:#12151a;text-decoration:none;
 font-weight:800;font-size:15px;padding:11px 20px 11px 14px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:transform .15s,box-shadow .15s}
 .ctabtn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.3)}
@@ -498,13 +505,15 @@ color:var(--ink);text-decoration:none;box-shadow:var(--shadow)}
         <svg viewBox="0 0 24 24" fill="none" stroke="#12151a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 13v-2a8 8 0 0 1 16 0v2"/><path d="M4 13h3v5H5a1 1 0 0 1-1-1v-4zM17 13h3v4a1 1 0 0 1-1 1h-2v-5z"/><path d="M6 18v1a2 2 0 0 0 2 2h4"/></svg>
         <span>Helpdesk en contact →</span>
       </a>
+      <div class="hero-offer" role="note">
+        <div class="ho-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#12151a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h6M9 16h6"/></svg></div>
+        <div class="ho-t">
+          <strong>Offerte op maat</strong>
+          <p>Wil je een offerte op maat hebben, met alle informatie zodat je precies weet waar je aan toe bent vanaf 2028? Neem dan contact op met <a href="mailto:niels.mooij@blinqx.tech">Niels</a> en/of <a href="mailto:jochem.hasperhoven@blinqx.tech">Jochem</a>.</p>
+          <p class="ho-free">Tot 1 januari 2028 heb je geen kosten aan de huidige aangeboden omgeving.</p>
+        </div>
+      </div>
     </header>
-    <form class="hd-search hv-search" id="hv-search" action="https://acception.nl/" method="get" target="_blank" rel="noopener" role="search">
-      <label class="hd-sr" for="hv-q">Zoek in de voorwaarden van alle geldverstrekkers</label>
-      <input id="hv-q" type="search" name="q" placeholder="Zoek in de voorwaarden van alle geldverstrekkers, bijvoorbeeld: erfpacht, ZZP, aflossingsvrij" autocomplete="off">
-      <button type="submit">Zoek in voorwaarden</button>
-    </form>
-    <p class="hd-search-note">Opent acception.nl in een nieuw tabblad, met direct het antwoord op je vraag over de acceptatievoorwaarden van de geldverstrekkers, met bronvermelding. Voer hier geen klantgegevens in.</p>
     <div class="toolbar">
       <div class="search">
         <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
@@ -3052,12 +3061,12 @@ color:var(--ink);text-decoration:none;box-shadow:var(--shadow)}
         <p>Wat we dit jaar samen hebben neergezet: terugblik op de uitrol van eBlinqx en wat er in 2027 aankomt.</p>
       </div>
     </header>
-    <iframe class="nb-frame" id="nb-frame" data-src="nieuwsbrief/asn-kantoren-terugblik-2026.html?v=20261210j" title="Nieuwsbrief ASN-kantoren, editie december 2026"></iframe>
+    <iframe class="nb-frame" id="nb-frame" data-src="nieuwsbrief/asn-kantoren-terugblik-2026.html?v=20261210k" title="Nieuwsbrief ASN-kantoren, editie december 2026"></iframe>
     <div class="nb-under">
     <div class="nb-actions" style="margin-top:0">
-      <a class="nb-btn" href="nieuwsbrief/asn-kantoren-terugblik-2026.pdf?v=20261210j" download="Nieuwsbrief-ASN-kantoren-december-2026.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg>Download PDF</a>
+      <a class="nb-btn" href="nieuwsbrief/asn-kantoren-terugblik-2026.pdf?v=20261210k" download="Nieuwsbrief-ASN-kantoren-december-2026.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg>Download PDF</a>
       <button class="nb-btn sec" id="nb-copy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Kopieer voor Outlook</button>
-      <a class="nb-btn sec" href="nieuwsbrief/asn-kantoren-terugblik-2026.html?v=20261210j" target="_blank" rel="noopener">Open in nieuw tabblad</a>
+      <a class="nb-btn sec" href="nieuwsbrief/asn-kantoren-terugblik-2026.html?v=20261210k" target="_blank" rel="noopener">Open in nieuw tabblad</a>
     </div>
     <p class="nb-status" id="nb-status" role="status" aria-live="polite"></p>
     <p class="hd-search-note" style="margin:0 4px 12px">Outlook: klik op &lsquo;Kopieer voor Outlook&rsquo;, open een nieuw bericht en plak met Ctrl+V (Mac: Cmd+V). Het logo zit als afbeelding in de brief en wordt niet in elke Outlook-versie getoond; controleer het bericht voordat je het verstuurt. Kopi&euml;ren, de PDF en &lsquo;Open in nieuw tabblad&rsquo; bevatten altijd de hele nieuwsbrief.</p>
@@ -3378,12 +3387,12 @@ Ik verwacht: dat Fin vertelt welk veld ik moet aanpassen, of dat ik word doorver
     <div class="nbp-hd">
       <h2 id="nbp-t">Nieuwsbrief december 2026</h2>
       <div class="nbp-act">
-        <a class="nbp-link" href="nieuwsbrief/asn-kantoren-terugblik-2026.pdf?v=20261210j" download="Nieuwsbrief-ASN-kantoren-december-2026.pdf" target="_blank" rel="noopener">Download PDF</a>
+        <a class="nbp-link" href="nieuwsbrief/asn-kantoren-terugblik-2026.pdf?v=20261210k" download="Nieuwsbrief-ASN-kantoren-december-2026.pdf" target="_blank" rel="noopener">Download PDF</a>
         <button class="nbp-link" id="nbp-page" type="button">Open op de site</button>
       </div>
       <button class="nbp-x" id="nbp-x" type="button" aria-label="Sluiten">&times;</button>
     </div>
-    <iframe class="nbp-fr" id="nbp-fr" name="nl-pop" data-src="nieuwsbrief/asn-kantoren-terugblik-2026.html?v=20261210j" title="Nieuwsbrief ASN-kantoren, editie december 2026"></iframe>
+    <iframe class="nbp-fr" id="nbp-fr" name="nl-pop" data-src="nieuwsbrief/asn-kantoren-terugblik-2026.html?v=20261210k" title="Nieuwsbrief ASN-kantoren, editie december 2026"></iframe>
   </div>
 </div>
 <script>
