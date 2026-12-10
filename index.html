@@ -2,7 +2,11 @@
 <html lang="nl"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#12151a">
-<title>Geldverstrekkersinformatie</title>
+<title>Fierhypotheken · Geldverstrekkersinformatie</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <!-- Niet indexeren: intern extranet voor ASN Franchisekantoren -->
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
 <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
@@ -339,6 +343,16 @@ a.cta{display:inline-block;padding-top:9px;padding-bottom:9px}
 .wt-tool span{color:var(--muted);font-size:12px}
 @media(max-width:820px){.wt-why{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.wt-why{grid-template-columns:1fr}}
+.brand{display:inline-block;margin:2px 2px 12px;line-height:0;border-radius:8px}
+.brand img{height:44px;width:auto;display:block}
+.brand:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:640px){.brand img{height:38px}.brand{margin-bottom:10px}}
+.nb-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;scroll-margin-top:70px}
+.nb-tab{font:inherit;font-size:14px;font-weight:800;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer;box-shadow:var(--shadow)}
+.nb-tab:hover{color:var(--ink);border-color:#cfd5de}
+.nb-tab.active{background:#12151a;color:#fff;border-color:#12151a}
+.nb-tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:640px){.nb-tab{flex:1 1 calc(50% - 6px);text-align:center;padding:10px 8px}}
 .hd-intro{font-size:15px;color:var(--muted);margin:0 0 4px}
 .hd-steps{display:flex;flex-direction:column;gap:10px;margin:0 0 8px}
 .hd-step{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);
@@ -440,6 +454,7 @@ color:var(--ink);text-decoration:none;box-shadow:var(--shadow)}
 </style></head>
 <body>
 <div class="wrap">
+  <a class="brand" href="#" onclick="showMainTab('basis');try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}return false;" aria-label="Fierhypotheken, naar de startpagina"><img src="logo/fierhypotheken-logo.png" alt="Fier hypotheken" width="212" height="44"></a>
   <button class="mmenu-btn" id="mmenu-btn" type="button" aria-expanded="false" aria-controls="maintabs" aria-label="Menu openen of sluiten">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     <span class="mm-label" id="mm-label">Geldverstrekkers</span><span class="mm-car" aria-hidden="true">&#9660;</span>
@@ -3021,7 +3036,14 @@ color:var(--ink);text-decoration:none;box-shadow:var(--shadow)}
       <a class="nb-btn sec" href="nieuwsbrief/asn-kantoren-terugblik-2026.html" target="_blank" rel="noopener">Open in nieuw tabblad</a>
     </div>
     <p class="nb-status" id="nb-status" role="status" aria-live="polite"></p>
-    <p class="hd-search-note" style="margin:0 4px 12px">Outlook: klik op &lsquo;Kopieer voor Outlook&rsquo;, open een nieuw bericht en plak met Ctrl+V (Mac: Cmd+V). Het logo zit als afbeelding in de brief en wordt niet in elke Outlook-versie getoond; controleer het bericht voordat je het verstuurt.</p>
+    <p class="hd-search-note" style="margin:0 4px 12px">Outlook: klik op &lsquo;Kopieer voor Outlook&rsquo;, open een nieuw bericht en plak met Ctrl+V (Mac: Cmd+V). Het logo zit als afbeelding in de brief en wordt niet in elke Outlook-versie getoond; controleer het bericht voordat je het verstuurt. Kopi&euml;ren, de PDF en &lsquo;Open in nieuw tabblad&rsquo; bevatten altijd de hele nieuwsbrief.</p>
+    <div class="nb-tabs" id="nb-tabs" role="tablist" aria-label="Onderdelen van de nieuwsbrief">
+      <button class="nb-tab active" role="tab" aria-selected="true" data-n="1" type="button">Dit is er gedaan</button>
+      <button class="nb-tab" role="tab" aria-selected="false" data-n="2" type="button">Wat gaan we nog doen</button>
+      <button class="nb-tab" role="tab" aria-selected="false" data-n="3" type="button">Extra diensten en services</button>
+      <button class="nb-tab" role="tab" aria-selected="false" data-n="4" type="button">Extranet</button>
+      <button class="nb-tab" role="tab" aria-selected="false" data-n="5" type="button">Schadeverzekeringen</button>
+    </div>
     <iframe class="nb-frame" id="nb-frame" data-src="nieuwsbrief/asn-kantoren-terugblik-2026.html" title="Nieuwsbrief ASN-kantoren, editie december 2026"></iframe>
   </div>
 
@@ -3534,9 +3556,33 @@ function nbResize(){
   var f=document.getElementById('nb-frame');
   try{var d=f.contentDocument; if(d&&d.documentElement) f.style.height=(d.documentElement.scrollHeight+8)+'px';}catch(e){}
 }
+function nbWide(on){
+  var f=document.getElementById('nb-frame'), d=null; try{d=f.contentDocument;}catch(e){}
+  if(!d||!d.head) return;
+  var st=d.getElementById('nb-wide');
+  if(on&&!st){st=d.createElement('style');st.id='nb-wide';st.textContent='@media screen and (min-width:900px){.wrap{width:100% !important;max-width:940px !important}.pad{padding-left:52px !important;padding-right:52px !important}}';d.head.appendChild(st);}
+  if(!on&&st) st.parentNode.removeChild(st);
+}
+var nbTab='1';
+function nbFilter(n){
+  if(n) nbTab=n;
+  document.querySelectorAll('.nb-tab').forEach(function(b){var a=b.getAttribute('data-n')===nbTab;b.classList.toggle('active',a);b.setAttribute('aria-selected',a?'true':'false');});
+  var f=document.getElementById('nb-frame'), d=null; try{d=f.contentDocument;}catch(e){}
+  if(!d||!d.head) return;
+  var st=d.getElementById('nb-filter');
+  if(n===false){ if(st) st.parentNode.removeChild(st); return; }
+  if(!st){st=d.createElement('style');st.id='nb-filter';d.head.appendChild(st);}
+  st.textContent='tr[data-tab]:not([data-tab~="'+nbTab+'"]){display:none !important}';
+  nbResize(); setTimeout(nbResize,120);
+}
+document.getElementById('nb-tabs').addEventListener('click',function(e){
+  var b=e.target.closest('.nb-tab'); if(!b) return;
+  nbFilter(b.getAttribute('data-n'));
+  setTimeout(function(){var t=document.getElementById('nb-tabs'); if(t&&t.scrollIntoView) t.scrollIntoView({block:'start'});},160);
+});
 function nbInit(){
   var f=document.getElementById('nb-frame');
-  if(!f.getAttribute('src')){f.addEventListener('load',function(){nbResize();setTimeout(nbResize,400);});f.setAttribute('src',f.getAttribute('data-src'));}
+  if(!f.getAttribute('src')){f.addEventListener('load',function(){nbWide(true);nbFilter();nbResize();setTimeout(nbResize,400);});f.setAttribute('src',f.getAttribute('data-src'));}
   else{nbResize();setTimeout(nbResize,150);}
 }
 window.addEventListener('resize',function(){if(document.getElementById('nieuwsbrief').style.display==='block')nbResize();});
@@ -3546,7 +3592,9 @@ document.getElementById('nb-copy').addEventListener('click',function(){
   try{d=f.contentDocument;w=f.contentWindow;}catch(e){}
   if(!d||!d.body||!d.body.innerHTML){say('De nieuwsbrief is nog niet geladen. Probeer het zo opnieuw.',false);return;}
   var ok=false;
+  nbWide(false); nbFilter(false);
   try{w.focus();var sel=w.getSelection();sel.removeAllRanges();var r=d.createRange();r.selectNodeContents(d.body);sel.addRange(r);ok=d.execCommand('copy');sel.removeAllRanges();}catch(e){}
+  setTimeout(function(){nbWide(true);nbFilter();nbResize();},50);
   if(ok){say('Gekopieerd. Open een nieuw bericht in Outlook en plak met Ctrl+V (Mac: Cmd+V).',true);return;}
   if(navigator.clipboard&&window.ClipboardItem){
     navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([d.body.innerHTML],{type:'text/html'}),'text/plain':new Blob([d.body.innerText],{type:'text/plain'})})])

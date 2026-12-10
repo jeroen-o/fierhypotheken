@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -3 338 70" role="img" aria-label="Fier hypotheken">
+  <svg x="0" y="0" width="64" height="64" viewBox="6 8 104 104">
+  <path fill="#E95540" d="M59.1 98.4A41 41 0 1 1 59.1 17.6C70 19.7 80 24 86 32C80 30 74 31 66 35A27 27 0 0 0 66 89L59.1 98.4Z"/>
+  <path fill="#E95540" d="M62 102C54 88 56 72 66 64C72 59 80 60 86 66C94 74 96 90 88 100C80 106 70 106 62 102Z"/>
+  <g transform="translate(0,7)">
+    <path fill="#E95540" d="M70 56C68 46 74 36 84 36C92 36 100 42 104 50C100 54 94 56 90 58C86 62 76 64 70 56Z"/>
+    <path fill="#E95540" d="M76 40L80 22L90 38Z"/>
+    <circle cx="90" cy="46" r="2.6" fill="#fff"/>
+    <circle cx="103" cy="50" r="2.2" fill="#58595B"/>
+  </g>
+</svg>
+  <text x="78" y="43" font-family="Inter,'Segoe UI',system-ui,Arial,sans-serif" font-size="30" fill="#58595B" letter-spacing="-0.4"><tspan font-weight="700">Fier</tspan><tspan font-weight="400"> hypotheken</tspan></text>
+</svg>
