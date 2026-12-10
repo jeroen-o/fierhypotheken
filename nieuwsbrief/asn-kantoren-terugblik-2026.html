@@ -652,7 +652,7 @@
 </table>
 <script>
 (function(){
-  var cur='1';
+  var cur='all';
   function show(n){
     var st=document.getElementById('nl-filter');
     if(!st){st=document.createElement('style');st.id='nl-filter';document.head.appendChild(st);}
@@ -671,7 +671,7 @@
   });
   window.addEventListener('beforeprint',function(){show(null);});
   window.addEventListener('afterprint',function(){show(cur);});
-  show('1');
+  show('all');
 })();
 </script>
 </body>
