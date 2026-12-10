@@ -300,6 +300,16 @@ a.cta{display:inline-block;padding-top:9px;padding-bottom:9px}
 .card:has(>p.todo) h3{margin:0;min-width:0}
 .card:has(>p.todo) .todo{font-size:13px}
 }
+.nb-actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 6px}
+.nb-btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:14.5px;font-weight:800;border-radius:999px;padding:11px 20px;text-decoration:none;cursor:pointer;border:2px solid #12151a;background:#12151a;color:#fff}
+.nb-btn:hover{background:#2a323c;border-color:#2a323c;text-decoration:none}
+.nb-btn.sec{background:var(--card);color:#12151a}
+.nb-btn.sec:hover{background:#f1f3f6;border-color:#12151a}
+.nb-btn svg{width:18px;height:18px;flex:0 0 18px}
+.nb-status{font-size:13.5px;margin:6px 4px 12px;min-height:1.2em;color:var(--muted)}
+.nb-status.ok{color:#0f6e56;font-weight:700}.nb-status.err{color:#b5553f;font-weight:700}
+.nb-frame{display:block;width:100%;height:900px;border:0;border-radius:14px;background:#f2f2f0;box-shadow:var(--shadow)}
+@media(max-width:640px){.nb-btn{flex:1 1 100%;justify-content:center}}
 .hd-intro{font-size:15px;color:var(--muted);margin:0 0 4px}
 .hd-steps{display:flex;flex-direction:column;gap:10px;margin:0 0 8px}
 .hd-step{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);
@@ -415,6 +425,7 @@ color:var(--ink);text-decoration:none;box-shadow:var(--shadow)}
     <button class="maintab" id="tab-aiassistent-btn" onclick="showMainTab('aiassistent')" type="button">Blinqx AI Assistent</button>
     <button class="maintab" id="tab-casus-btn" onclick="showMainTab('casus')" type="button">Casus Rob &amp; Marloes</button>
     <button class="maintab" id="tab-nieuws-btn" onclick="showMainTab('nieuws')" type="button">Nieuws verstrekkers</button>
+    <button class="maintab" id="tab-nieuwsbrief-btn" onclick="showMainTab('nieuwsbrief')" type="button">Nieuwsbrief</button>
   </div>
   <div id="overview">
     <header class="tophero">
@@ -681,6 +692,11 @@ color:var(--ink);text-decoration:none;box-shadow:var(--shadow)}
         <div class="logobox"><svg viewBox="0 0 64 64" width="52" height="52" fill="none" stroke="#7c3aed" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="32" cy="32" r="24"/><path d="M8 32h48M32 8c6 6 9 14 9 24s-3 18-9 24c-6-6-9-14-9-24s3-18 9-24z"/></svg></div>
         <div class="bar"></div>
         <div class="go"><span class="nm">Hypotheekaanvraagstraat.nl</span>Bekijk →</div>
+      </a>
+      <a class="tile" href="https://fitrex.nl/" target="_blank" rel="noopener" data-name="fitrex taxatie keuring energielabel overig" style="--accent:#ea580c">
+        <div class="logobox"><svg viewBox="0 0 64 64" width="52" height="52" fill="none" stroke="#ea580c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M8 30L32 10l24 20"/><path d="M14 26v28h36V26"/><path d="M26 54V38h12v16"/></svg></div>
+        <div class="bar"></div>
+        <div class="go"><span class="nm">Fitrex</span>Bekijk →</div>
       </a>
       </div>
     </div>
@@ -2924,6 +2940,24 @@ color:var(--ink);text-decoration:none;box-shadow:var(--shadow)}
     </div>
   </div>
 
+  <div id="nieuwsbrief" style="display:none">
+    <header class="tophero">
+      <div class="htxt">
+        <p class="eyebrow">Voor ASN-kantoren &middot; editie december 2026</p>
+        <h1>Nieuwsbrief</h1>
+        <p>Wat we dit jaar samen hebben neergezet: terugblik op de uitrol van eBlinqx en wat er in 2027 aankomt.</p>
+      </div>
+    </header>
+    <div class="nb-actions">
+      <a class="nb-btn" href="nieuwsbrief/asn-kantoren-terugblik-2026.pdf" download="Nieuwsbrief-ASN-kantoren-december-2026.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg>Download PDF</a>
+      <button class="nb-btn sec" id="nb-copy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Kopieer voor Outlook</button>
+      <a class="nb-btn sec" href="nieuwsbrief/asn-kantoren-terugblik-2026.html" target="_blank" rel="noopener">Open in nieuw tabblad</a>
+    </div>
+    <p class="nb-status" id="nb-status" role="status" aria-live="polite"></p>
+    <p class="hd-search-note" style="margin:0 4px 12px">Outlook: klik op &lsquo;Kopieer voor Outlook&rsquo;, open een nieuw bericht en plak met Ctrl+V (Mac: Cmd+V). Het logo zit als afbeelding in de brief en wordt niet in elke Outlook-versie getoond; controleer het bericht voordat je het verstuurt.</p>
+    <iframe class="nb-frame" id="nb-frame" data-src="nieuwsbrief/asn-kantoren-terugblik-2026.html" title="Nieuwsbrief ASN-kantoren, editie december 2026"></iframe>
+  </div>
+
   <div id="nieuws" style="display:none">
     <header class="tophero">
       <div class="htxt">
@@ -3265,10 +3299,10 @@ function filterTiles(){
   document.getElementById('count').textContent=n+' van '+tiles.length;
 }
 function showMainTab(tab){
-  var basisBtn=document.getElementById('tab-basis-btn'), elBtn=document.getElementById('tab-elearning-btn'), trBtn=document.getElementById('tab-trainingsdata-btn'), vuBtn=document.getElementById('tab-vragenuurtje-btn'), hdBtn=document.getElementById('tab-helpdesk-btn'); var aiBtn=document.getElementById('tab-aiassistent-btn'), aiDiv=document.getElementById('aiassistent'); var vcBtn=document.getElementById('tab-vragenuurtjecrm-btn'), vcDiv=document.getElementById('vragenuurtjecrm'); var csBtn=document.getElementById('tab-casus-btn'), csDiv=document.getElementById('casus'); var nwBtn=document.getElementById('tab-nieuws-btn'), nwDiv=document.getElementById('nieuws');
+  var basisBtn=document.getElementById('tab-basis-btn'), elBtn=document.getElementById('tab-elearning-btn'), trBtn=document.getElementById('tab-trainingsdata-btn'), vuBtn=document.getElementById('tab-vragenuurtje-btn'), hdBtn=document.getElementById('tab-helpdesk-btn'); var aiBtn=document.getElementById('tab-aiassistent-btn'), aiDiv=document.getElementById('aiassistent'); var vcBtn=document.getElementById('tab-vragenuurtjecrm-btn'), vcDiv=document.getElementById('vragenuurtjecrm'); var csBtn=document.getElementById('tab-casus-btn'), csDiv=document.getElementById('casus'); var nwBtn=document.getElementById('tab-nieuws-btn'), nwDiv=document.getElementById('nieuws'); var nbBtn=document.getElementById('tab-nieuwsbrief-btn'), nbDiv=document.getElementById('nieuwsbrief');
   var elDiv=document.getElementById('elearning'), trDiv=document.getElementById('trainingsdata'), vuDiv=document.getElementById('vragenuurtje'), hdDiv=document.getElementById('helpdesk');
-  elDiv.style.display='none'; trDiv.style.display='none'; vuDiv.style.display='none'; hdDiv.style.display='none'; aiDiv.style.display='none'; vcDiv.style.display='none'; csDiv.style.display='none'; nwDiv.style.display='none';
-  basisBtn.classList.remove('active'); elBtn.classList.remove('active'); trBtn.classList.remove('active'); vuBtn.classList.remove('active'); hdBtn.classList.remove('active'); aiBtn.classList.remove('active'); vcBtn.classList.remove('active'); csBtn.classList.remove('active'); nwBtn.classList.remove('active');
+  elDiv.style.display='none'; trDiv.style.display='none'; vuDiv.style.display='none'; hdDiv.style.display='none'; aiDiv.style.display='none'; vcDiv.style.display='none'; csDiv.style.display='none'; nwDiv.style.display='none'; nbDiv.style.display='none';
+  basisBtn.classList.remove('active'); elBtn.classList.remove('active'); trBtn.classList.remove('active'); vuBtn.classList.remove('active'); hdBtn.classList.remove('active'); aiBtn.classList.remove('active'); vcBtn.classList.remove('active'); csBtn.classList.remove('active'); nwBtn.classList.remove('active'); nbBtn.classList.remove('active');
   if(tab==='elearning'){
     document.getElementById('overview').style.display='none';
     document.getElementById('detail').style.display='none';
@@ -3318,6 +3352,13 @@ function showMainTab(tab){
     nwDiv.style.display='block';
     nwBtn.classList.add('active');
     try{history.replaceState(null,'','#nieuws');}catch(e){}
+  } else if(tab==='nieuwsbrief'){
+    document.getElementById('overview').style.display='none';
+    document.getElementById('detail').style.display='none';
+    nbDiv.style.display='block';
+    nbBtn.classList.add('active');
+    nbInit();
+    try{history.replaceState(null,'','#nieuwsbrief');}catch(e){}
   } else {
     basisBtn.classList.add('active');
     showOverview();
@@ -3336,6 +3377,7 @@ function showMainTab(tab){
   else if(h==='aiassistent'||h==='fin'){showMainTab('aiassistent');}
   else if(h==='casus'){showMainTab('casus');}
   else if(h==='nieuws'){showMainTab('nieuws');}
+  else if(h==='nieuwsbrief'){showMainTab('nieuwsbrief');}
   else if(h && SLUGS.indexOf(h)>-1){showLender(h);}
 })();
 document.querySelectorAll('#aiassistent .ai-copy').forEach(function(b){b.addEventListener('click',function(){
@@ -3414,5 +3456,30 @@ function syncMenu(){
     t.querySelectorAll('tbody tr').forEach(function(r){Array.prototype.forEach.call(r.children,function(td,i){if(i>0&&h[i]&&!td.hasAttribute('data-l')&&!td.hasAttribute('colspan'))td.setAttribute('data-l',h[i]);});});
   });
 })();
+function nbResize(){
+  var f=document.getElementById('nb-frame');
+  try{var d=f.contentDocument; if(d&&d.documentElement) f.style.height=(d.documentElement.scrollHeight+8)+'px';}catch(e){}
+}
+function nbInit(){
+  var f=document.getElementById('nb-frame');
+  if(!f.getAttribute('src')){f.addEventListener('load',function(){nbResize();setTimeout(nbResize,400);});f.setAttribute('src',f.getAttribute('data-src'));}
+  else{nbResize();setTimeout(nbResize,150);}
+}
+window.addEventListener('resize',function(){if(document.getElementById('nieuwsbrief').style.display==='block')nbResize();});
+document.getElementById('nb-copy').addEventListener('click',function(){
+  var f=document.getElementById('nb-frame'), st=document.getElementById('nb-status'), d=null, w=null;
+  function say(t,ok){st.textContent=t;st.className='nb-status '+(ok?'ok':'err');}
+  try{d=f.contentDocument;w=f.contentWindow;}catch(e){}
+  if(!d||!d.body||!d.body.innerHTML){say('De nieuwsbrief is nog niet geladen. Probeer het zo opnieuw.',false);return;}
+  var ok=false;
+  try{w.focus();var sel=w.getSelection();sel.removeAllRanges();var r=d.createRange();r.selectNodeContents(d.body);sel.addRange(r);ok=d.execCommand('copy');sel.removeAllRanges();}catch(e){}
+  if(ok){say('Gekopieerd. Open een nieuw bericht in Outlook en plak met Ctrl+V (Mac: Cmd+V).',true);return;}
+  if(navigator.clipboard&&window.ClipboardItem){
+    navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([d.body.innerHTML],{type:'text/html'}),'text/plain':new Blob([d.body.innerText],{type:'text/plain'})})])
+      .then(function(){say('Gekopieerd. Open een nieuw bericht in Outlook en plak met Ctrl+V (Mac: Cmd+V).',true);},function(){say('Kopiëren is geblokkeerd. Open de nieuwsbrief in een nieuw tabblad, selecteer alles (Ctrl+A), kopieer (Ctrl+C) en plak in Outlook.',false);});
+    return;
+  }
+  say('Kopiëren lukte niet. Open de nieuwsbrief in een nieuw tabblad, selecteer alles (Ctrl+A), kopieer (Ctrl+C) en plak in Outlook.',false);
+});
 </script>
 </body></html>
