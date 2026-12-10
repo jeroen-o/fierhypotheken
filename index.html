@@ -322,6 +322,15 @@ a.cta{display:inline-block;padding-top:9px;padding-bottom:9px}
 .nb-status.ok{color:#0f6e56;font-weight:700}.nb-status.err{color:#b5553f;font-weight:700}
 #nieuwsbrief .tophero p{max-width:none}
 .nb-under{margin-top:18px}
+.nb-share{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 4px 4px}
+.nb-share .lbl{font-size:14px;font-weight:700;color:var(--ink);margin-right:2px}
+.nb-sh{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:8px;border:1.5px solid transparent;color:#fff;cursor:pointer;text-decoration:none;font:inherit;padding:0}
+.nb-sh svg{width:22px;height:22px;display:block}
+.nb-sh.li{background:#0A66C2}.nb-sh.fb{background:#0B5BC4}.nb-sh.wa{background:#1B7A3D}
+.nb-sh.cp{background:#fff;color:#0A66C2;border-color:#c9d3e0}
+.nb-sh:hover{filter:brightness(1.1)}.nb-sh.cp:hover{background:#f1f5fb}
+.nb-sh:focus-visible{outline:3px solid #12151a;outline-offset:3px;box-shadow:0 0 0 6px #ffd400}
+@media print{.nb-share{display:none}}
 .nb-frame{scroll-margin-top:70px;display:block;width:100%;height:900px;border:0;border-radius:14px;background:#f2f2f0;box-shadow:var(--shadow)}
 @media(max-width:640px){.nb-btn{flex:1 1 100%;justify-content:center}}
 /* navigatie: pillbalk met groepen en iconen */
@@ -3069,13 +3078,20 @@ color:var(--ink);text-decoration:none;box-shadow:var(--shadow)}
         <span>Home</span>
       </a>
     </header>
-    <iframe class="nb-frame" id="nb-frame" data-src="nieuwsbrief/asn-kantoren-terugblik-2026.html?v=20261211i" title="Nieuwsbrief ASN-kantoren, editie december 2026"></iframe>
+    <iframe class="nb-frame" id="nb-frame" data-src="nieuwsbrief/asn-kantoren-terugblik-2026.html?v=20261211j" title="Nieuwsbrief ASN-kantoren, editie december 2026"></iframe>
     <div class="nb-under">
+    <div class="nb-share" role="group" aria-label="Deel deze nieuwsbrief">
+      <span class="lbl" id="nb-share-l">Delen</span>
+      <a class="nb-sh li" id="nb-sh-li" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ffierhypotheken.nl%2F%23nieuwsbrief" aria-label="Delen op LinkedIn (opent in een nieuw tabblad)" title="Delen op LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11.5H3V9.75zm6.5 0h3.84v1.57h.06c.54-1.01 1.84-2.07 3.79-2.07 4.05 0 4.81 2.66 4.81 6.12v5.88h-4v-5.21c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75v5.3h-4V9.75z"/></svg></a>
+      <a class="nb-sh fb" id="nb-sh-fb" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ffierhypotheken.nl%2F%23nieuwsbrief" aria-label="Delen op Facebook (opent in een nieuw tabblad)" title="Delen op Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-8.2h2.8l.5-3.3h-3.3V7.4c0-.95.4-1.7 1.8-1.7h1.6V2.8c-.3 0-1.3-.15-2.4-.15-2.5 0-4.1 1.5-4.1 4.2v2.65H7.5v3.3h2.9V21h3.1z"/></svg></a>
+      <a class="nb-sh wa" id="nb-sh-wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=Nieuwsbrief%20ASN-kantoren%2C%20editie%20december%202026%3A%20https%3A%2F%2Ffierhypotheken.nl%2F%23nieuwsbrief" aria-label="Delen via WhatsApp (opent in een nieuw tabblad)" title="Delen via WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.4A9.9 9.9 0 1 0 12.04 2zm0 1.8a8.1 8.1 0 0 1 0 16.2 8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.1.83.83-3.03-.2-.31A8.1 8.1 0 0 1 12.04 3.8zM8.6 7.6c-.2 0-.5.07-.75.35-.26.28-.98.96-.98 2.34s1 2.7 1.14 2.9c.14.18 1.96 3.1 4.84 4.2 2.4.94 2.88.75 3.4.7.52-.05 1.67-.68 1.9-1.34.24-.66.24-1.22.17-1.34-.07-.12-.26-.19-.54-.33-.28-.14-1.67-.82-1.93-.92-.26-.09-.45-.14-.64.14-.19.28-.73.92-.9 1.1-.16.19-.33.21-.61.07-.28-.14-1.19-.44-2.27-1.4-.84-.75-1.4-1.67-1.57-1.95-.16-.28-.02-.43.12-.57.13-.13.28-.33.42-.5.14-.16.19-.28.28-.47.1-.19.05-.35-.02-.5-.07-.14-.63-1.55-.88-2.1-.23-.5-.46-.5-.64-.5z"/></svg></a>
+      <button class="nb-sh cp" id="nb-sh-cp" type="button" aria-label="Link naar de nieuwsbrief kopiëren" title="Link kopiëren"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg></button>
+    </div>
     <div class="nb-actions" style="margin-top:0">
-      <a class="nb-btn" href="nieuwsbrief/asn-kantoren-terugblik-2026.pdf?v=20261211i" download="Nieuwsbrief-ASN-kantoren-december-2026.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg>Download PDF</a>
-      <a class="nb-btn sec" href="nieuwsbrief/Nieuwsbrief-ASN-kantoren-december-2026.html?v=20261211i" download="Nieuwsbrief-ASN-kantoren-december-2026.html" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg>Download HTML</a>
+      <a class="nb-btn" href="nieuwsbrief/asn-kantoren-terugblik-2026.pdf?v=20261211j" download="Nieuwsbrief-ASN-kantoren-december-2026.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg>Download PDF</a>
+      <a class="nb-btn sec" href="nieuwsbrief/Nieuwsbrief-ASN-kantoren-december-2026.html?v=20261211j" download="Nieuwsbrief-ASN-kantoren-december-2026.html" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg>Download HTML</a>
       <button class="nb-btn sec" id="nb-copy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Kopieer voor Outlook</button>
-      <a class="nb-btn sec" href="nieuwsbrief/asn-kantoren-terugblik-2026.html?v=20261211i" target="_blank" rel="noopener">Open in nieuw tabblad</a>
+      <a class="nb-btn sec" href="nieuwsbrief/asn-kantoren-terugblik-2026.html?v=20261211j" target="_blank" rel="noopener">Open in nieuw tabblad</a>
     </div>
     <p class="nb-status" id="nb-status" role="status" aria-live="polite"></p>
     <p class="hd-search-note" style="margin:0 4px 12px">Outlook: klik op &lsquo;Kopieer voor Outlook&rsquo;, open een nieuw bericht en plak met Ctrl+V (Mac: Cmd+V). Het logo zit als afbeelding in de brief en wordt niet in elke Outlook-versie getoond; controleer het bericht voordat je het verstuurt. Kopi&euml;ren, de PDF, de HTML-download en &lsquo;Open in nieuw tabblad&rsquo; bevatten altijd de hele nieuwsbrief. De HTML-download is een los bestand met alle afbeeldingen erin; je opent het in elke browser.</p>
@@ -3396,12 +3412,12 @@ Ik verwacht: dat Fin vertelt welk veld ik moet aanpassen, of dat ik word doorver
     <div class="nbp-hd">
       <h2 id="nbp-t">Nieuwsbrief december 2026</h2>
       <div class="nbp-act">
-        <a class="nbp-link" href="nieuwsbrief/asn-kantoren-terugblik-2026.pdf?v=20261211i" download="Nieuwsbrief-ASN-kantoren-december-2026.pdf" target="_blank" rel="noopener">Download PDF</a>
+        <a class="nbp-link" href="nieuwsbrief/asn-kantoren-terugblik-2026.pdf?v=20261211j" download="Nieuwsbrief-ASN-kantoren-december-2026.pdf" target="_blank" rel="noopener">Download PDF</a>
         <button class="nbp-link" id="nbp-page" type="button">Open op de site</button>
       </div>
       <button class="nbp-x" id="nbp-x" type="button" aria-label="Sluiten">&times;</button>
     </div>
-    <iframe class="nbp-fr" id="nbp-fr" name="nl-pop" data-src="nieuwsbrief/asn-kantoren-terugblik-2026.html?v=20261211i" title="Nieuwsbrief ASN-kantoren, editie december 2026"></iframe>
+    <iframe class="nbp-fr" id="nbp-fr" name="nl-pop" data-src="nieuwsbrief/asn-kantoren-terugblik-2026.html?v=20261211j" title="Nieuwsbrief ASN-kantoren, editie december 2026"></iframe>
   </div>
 </div>
 <script>
@@ -3636,6 +3652,14 @@ document.getElementById('nb-copy').addEventListener('click',function(){
   }
   say('Kopiëren lukte niet. Open de nieuwsbrief in een nieuw tabblad, selecteer alles (Ctrl+A), kopieer (Ctrl+C) en plak in Outlook.',false);
 });
+(function(){
+  var b=document.getElementById('nb-sh-cp'), st=document.getElementById('nb-status'), U='https://fierhypotheken.nl/#nieuwsbrief';
+  function say(t,ok){st.textContent=t;st.className='nb-status '+(ok?'ok':'err');}
+  b.addEventListener('click',function(){
+    function fb(){try{var ta=document.createElement('textarea');ta.value=U;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();var ok=document.execCommand('copy');document.body.removeChild(ta);say(ok?'Link gekopieerd: '+U:'Kopiëren lukte niet. Kopieer de link zelf: '+U,ok);}catch(e){say('Kopiëren lukte niet. Kopieer de link zelf: '+U,false);}}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(U).then(function(){say('Link gekopieerd: '+U,true);},fb);}else{fb();}
+  });
+})();
 (function(){
   var ED='2026-12', KEY='fh_nbpop', WEEK=7*864e5, ov=document.getElementById('nbp-ov'), fr=document.getElementById('nbp-fr'), last=null;
   function seen(){try{return JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){return null;}}
