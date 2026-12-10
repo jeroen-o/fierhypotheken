@@ -28,6 +28,7 @@ a{color:var(--accent);text-decoration:none;font-weight:600}a:hover{text-decorati
 padding:24px 26px;color:#fff;box-shadow:var(--shadow);position:relative;overflow:hidden}
 .tophero{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .tophero .htxt{flex:1 1 320px}
+html.nb-only .maintabs,html.nb-only .mmenu-btn{display:none !important}
 .hero-offer{flex:1 1 100%;display:flex;gap:14px;align-items:flex-start;margin-top:4px;padding:14px 16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,212,0,.45);border-radius:12px;position:relative;z-index:1}
 .hero-offer .ho-ic{flex:0 0 38px;height:38px;border-radius:50%;background:#ffd400;display:flex;align-items:center;justify-content:center}
 .hero-offer .ho-ic svg{width:20px;height:20px}
@@ -3602,7 +3603,7 @@ function nbWide(on){
   var f=document.getElementById('nb-frame'), d=null; try{d=f.contentDocument;}catch(e){}
   if(!d||!d.head) return;
   var st=d.getElementById('nb-wide');
-  if(on&&!st){st=d.createElement('style');st.id='nb-wide';st.textContent='@media screen and (min-width:900px){.wrap{width:100% !important;max-width:940px !important}.pad{padding-left:52px !important;padding-right:52px !important}}';d.head.appendChild(st);}
+  if(on&&!st){st=d.createElement('style');st.id='nb-wide';st.textContent='@media screen and (min-width:900px){.wrap{width:100% !important;max-width:1020px !important}.pad{padding-left:60px !important;padding-right:60px !important}}';d.head.appendChild(st);}
   if(!on&&st) st.parentNode.removeChild(st);
 }
 function nbScroll(){var f=document.getElementById('nb-frame'); if(f&&f.scrollIntoView) f.scrollIntoView({block:'start'});}
@@ -3652,6 +3653,13 @@ document.getElementById('nb-copy').addEventListener('click',function(){
   // alleen op de startpagina (geen deeplink naar een tabblad of verstrekker), hooguit één keer per week
   var h=(location.hash||'').replace('#','');
   if(!h && due()) setTimeout(open,500);
+})();
+
+/* Nieuwsbrief-pagina: geen hoofdnavigatie, de Home-knop in de header brengt je terug */
+(function(){
+  var orig=window.showMainTab; if(typeof orig!=='function') return;
+  window.showMainTab=function(t){var r=orig.apply(this,arguments);try{document.documentElement.classList.toggle('nb-only',t==='nieuwsbrief');}catch(e){}return r;};
+  try{var nb=document.getElementById('nieuwsbrief');document.documentElement.classList.toggle('nb-only',!!nb&&nb.style.display==='block');}catch(e){}
 })();
 </script>
 </body></html>
