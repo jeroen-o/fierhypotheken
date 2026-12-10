@@ -7,6 +7,7 @@
 <title>Wat we dit jaar samen hebben neergezet — nieuwsbrief ASN-kantoren</title>
 <!--[if mso]><style>body,table,td{font-family:Arial,Helvetica,sans-serif !important;}</style><![endif]-->
 <style>
+  .nl-nav a[data-n="all"].on{background-color:#FFCD00 !important;color:#1D2632 !important;border-color:#1D2632 !important;}
   .nl-nav a.on{background-color:#1D2632 !important;color:#ffffff !important;border-color:#1D2632 !important;}
   .nl-copy .nl-nav{display:none !important;}
   @media print{.nl-nav a.on{background-color:#ffffff !important;color:#1D2632 !important;border-color:#E8E2CF !important;}}
@@ -31,7 +32,7 @@
 <table role="presentation" class="wrap" width="620" cellpadding="0" cellspacing="0" border="0" style="width:620px;max-width:620px;background-color:#ffffff;border-radius:6px;overflow:hidden;">
 
   <!-- Header -->
-  <tr data-tab="1 2 3 4 5">
+  <tr id="top" data-tab="1 2 3 4 5">
     <td class="pad" style="background-color:#ffffff;padding:26px 36px 22px 36px;">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
         <tr>
@@ -50,7 +51,7 @@
   <!-- Navigatie -->
   <tr class="nl-nav" data-tab="1 2 3 4 5">
     <td class="pad" style="padding:16px 36px 4px 36px;background-color:#ffffff;font-size:0;line-height:0;">
-      <a href="https://fierhypotheken.nl/" data-home="1" style="display:inline-block;padding:8px 14px 8px 12px;margin:0 6px 8px 0;border:1px solid #FFCD00;border-radius:999px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:18px;font-weight:bold;color:#1D2632;text-decoration:none;background-color:#FFCD00;"><img src="img/ic-home.png" width="16" height="16" alt="" style="display:inline-block;vertical-align:-3px;border:0;margin:0 6px 0 0;">Home</a>
+      <a href="#top" data-n="all" style="display:inline-block;padding:8px 14px 8px 12px;margin:0 6px 8px 0;border:1px solid #FFCD00;border-radius:999px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:18px;font-weight:bold;color:#1D2632;text-decoration:none;background-color:#FFCD00;"><img src="img/ic-home.png" width="16" height="16" alt="" style="display:inline-block;vertical-align:-3px;border:0;margin:0 6px 0 0;">Home</a>
       <a href="#gedaan" data-n="1" style="display:inline-block;padding:8px 14px;margin:0 6px 8px 0;border:1px solid #E8E2CF;border-radius:999px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:18px;font-weight:bold;color:#1D2632;text-decoration:none;background-color:#ffffff;">Dit is er gedaan</a>
       <a href="#nog-doen" data-n="2" style="display:inline-block;padding:8px 14px;margin:0 6px 8px 0;border:1px solid #E8E2CF;border-radius:999px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:18px;font-weight:bold;color:#1D2632;text-decoration:none;background-color:#ffffff;">Wat gaan we nog doen</a>
       <a href="#extra" data-n="3" style="display:inline-block;padding:8px 14px;margin:0 6px 8px 0;border:1px solid #E8E2CF;border-radius:999px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:18px;font-weight:bold;color:#1D2632;text-decoration:none;background-color:#ffffff;">Extra diensten en services</a>
@@ -628,7 +629,7 @@
   function show(n){
     var st=document.getElementById('nl-filter');
     if(!st){st=document.createElement('style');st.id='nl-filter';document.head.appendChild(st);}
-    st.textContent=n?'tr[data-tab]:not([data-tab~="'+n+'"]){display:none !important}':'';
+    st.textContent=(n&&n!=='all')?'tr[data-tab]:not([data-tab~="'+n+'"]){display:none !important}':'';
     if(n) cur=n;
     var l=document.querySelectorAll('.nl-nav a');
     for(var i=0;i<l.length;i++){l[i].className=(n&&l[i].getAttribute('data-n')===n)?'on':'';}
@@ -636,8 +637,6 @@
   }
   window.nlShow=show; window.nlCur=function(){return cur;};
   document.addEventListener('click',function(e){
-    var hm=e.target.closest?e.target.closest('.nl-nav a[data-home]'):null;
-    if(hm){try{if(window.parent!==window&&window.parent.nlHome){e.preventDefault();window.parent.nlHome();}}catch(x){} return;}
     var a=e.target.closest?e.target.closest('.nl-nav a[data-n]'):null; if(!a) return;
     e.preventDefault(); show(a.getAttribute('data-n'));
     try{if(window.parent!==window&&window.name!=='nl-pop'&&window.parent.nbScroll){window.parent.nbScroll();return;}}catch(x){}
