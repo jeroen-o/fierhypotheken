@@ -7,6 +7,9 @@
 <title>Wat we dit jaar samen hebben neergezet — nieuwsbrief ASN-kantoren</title>
 <!--[if mso]><style>body,table,td{font-family:Arial,Helvetica,sans-serif !important;}</style><![endif]-->
 <style>
+  .nl-nav a.on{background-color:#1D2632 !important;color:#ffffff !important;border-color:#1D2632 !important;}
+  .nl-copy .nl-nav{display:none !important;}
+  @media print{.nl-nav{display:none !important;}}
   @media screen and (max-width:620px){
     .wrap{width:100% !important;}
     .pad{padding-left:20px !important;padding-right:20px !important;}
@@ -44,9 +47,19 @@
   </tr>
 
   <tr data-tab="1 2 3 4 5"><td style="background-color:#FFCD00;height:5px;line-height:5px;font-size:0;">&nbsp;</td></tr>
+  <!-- Navigatie -->
+  <tr class="nl-nav" data-tab="1 2 3 4 5">
+    <td class="pad" style="padding:16px 36px 4px 36px;background-color:#ffffff;font-size:0;line-height:0;">
+      <a href="#gedaan" data-n="1" style="display:inline-block;padding:8px 14px;margin:0 6px 8px 0;border:1px solid #E8E2CF;border-radius:999px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:18px;font-weight:bold;color:#1D2632;text-decoration:none;background-color:#ffffff;">Dit is er gedaan</a>
+      <a href="#nog-doen" data-n="2" style="display:inline-block;padding:8px 14px;margin:0 6px 8px 0;border:1px solid #E8E2CF;border-radius:999px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:18px;font-weight:bold;color:#1D2632;text-decoration:none;background-color:#ffffff;">Wat gaan we nog doen</a>
+      <a href="#extra" data-n="3" style="display:inline-block;padding:8px 14px;margin:0 6px 8px 0;border:1px solid #E8E2CF;border-radius:999px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:18px;font-weight:bold;color:#1D2632;text-decoration:none;background-color:#ffffff;">Extra diensten en services</a>
+      <a href="#extranet" data-n="4" style="display:inline-block;padding:8px 14px;margin:0 6px 8px 0;border:1px solid #E8E2CF;border-radius:999px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:18px;font-weight:bold;color:#1D2632;text-decoration:none;background-color:#ffffff;">Extranet</a>
+      <a href="#schade" data-n="5" style="display:inline-block;padding:8px 14px;margin:0 6px 8px 0;border:1px solid #E8E2CF;border-radius:999px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:18px;font-weight:bold;color:#1D2632;text-decoration:none;background-color:#ffffff;">Schadeverzekeringen</a>
+    </td>
+  </tr>
 
   <!-- Hero -->
-  <tr data-tab="1">
+  <tr id="gedaan" data-tab="1">
     <td class="pad" style="padding:36px 36px 10px 36px;font-family:Arial,Helvetica,sans-serif;">
       <p style="margin:0 0 10px 0;font-size:11px;line-height:16px;letter-spacing:1px;text-transform:uppercase;color:#667080;font-weight:bold;">Terugblik op de uitrol</p>
       <h1 style="margin:0 0 16px 0;font-size:30px;line-height:36px;color:#1D2632;font-weight:bold;letter-spacing:-0.5px;">
@@ -191,7 +204,7 @@
   <tr data-tab="4"><td class="pad" style="padding:22px 36px 0 36px;"><div style="border-top:1px solid #E8E2CF;font-size:0;line-height:0;">&nbsp;</div></td></tr>
 
   <!-- fierhypotheken.nl -->
-  <tr data-tab="4">
+  <tr id="extranet" data-tab="4">
     <td class="pad" style="padding:28px 36px 26px 36px;font-family:Arial,Helvetica,sans-serif;">
  <img src="img/ic-client-portal.png" width="44" height="44" alt="" style="display:block;border:0;margin:0 0 12px 0;">
       <p style="margin:0 0 10px 0;font-size:11px;line-height:16px;letter-spacing:1px;text-transform:uppercase;color:#667080;font-weight:bold;">Zet dit in je favorieten</p>
@@ -256,7 +269,7 @@
   <tr data-tab="5"><td class="pad" style="padding:0 36px;"><div style="border-top:1px solid #E8E2CF;font-size:0;line-height:0;">&nbsp;</div></td></tr>
 
   <!-- Schade -->
-  <tr data-tab="5">
+  <tr id="schade" data-tab="5">
     <td class="pad" style="padding:28px 36px 26px 36px;font-family:Arial,Helvetica,sans-serif;">
  <img src="img/ic-damage.png" width="44" height="44" alt="" style="display:block;border:0;margin:0 0 12px 0;">
       <p style="margin:0 0 10px 0;font-size:11px;line-height:16px;letter-spacing:1px;text-transform:uppercase;color:#667080;font-weight:bold;">Waar we vandaan komen</p>
@@ -300,7 +313,7 @@
   <tr data-tab="3"><td class="pad" style="padding:0 36px;"><div style="border-top:1px solid #E8E2CF;font-size:0;line-height:0;">&nbsp;</div></td></tr>
 
   <!-- Nieuw in platform -->
-  <tr data-tab="3">
+  <tr id="extra" data-tab="3">
     <td class="pad" style="padding:26px 36px 24px 36px;font-family:Arial,Helvetica,sans-serif;">
  <img src="img/ic-new.png" width="44" height="44" alt="" style="display:block;border:0;margin:0 0 12px 0;">
       <h2 style="margin:0 0 14px 0;font-size:20px;line-height:26px;color:#1D2632;font-weight:bold;">Ondertussen in het platform</h2>
@@ -439,7 +452,7 @@
   </tr>
 
   <!-- Agenda -->
-  <tr data-tab="2">
+  <tr id="nog-doen" data-tab="2">
     <td class="pad" style="padding:0 36px 28px 36px;font-family:Arial,Helvetica,sans-serif;">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#1D2632;border-radius:4px;">
         <tr>
@@ -600,8 +613,7 @@
       <p style="margin:0;font-size:12px;line-height:19px;color:#667080;">
         <a href="https://verzekeringhypotheek.blinqx.tech/" style="color:#667080;text-decoration:underline;">Website</a> ·
         <a href="https://www.linkedin.com/company/blinqx/" style="color:#667080;text-decoration:underline;">LinkedIn</a> ·
-        <a href="https://verzekeringhypotheek.blinqx.tech/cookieverklaring" style="color:#667080;text-decoration:underline;">Privacy</a> ·
-        <a href="#" style="color:#667080;text-decoration:underline;">Afmelden</a>
+        <a href="https://verzekeringhypotheek.blinqx.tech/cookieverklaring" style="color:#667080;text-decoration:underline;">Privacy</a>
       </p>
     </td>
   </tr>
@@ -610,5 +622,29 @@
 
 </td></tr>
 </table>
+<script>
+(function(){
+  var cur='1';
+  function show(n){
+    var st=document.getElementById('nl-filter');
+    if(!st){st=document.createElement('style');st.id='nl-filter';document.head.appendChild(st);}
+    st.textContent=n?'tr[data-tab]:not([data-tab~="'+n+'"]){display:none !important}':'';
+    if(n) cur=n;
+    var l=document.querySelectorAll('.nl-nav a');
+    for(var i=0;i<l.length;i++){l[i].className=(n&&l[i].getAttribute('data-n')===n)?'on':'';}
+    try{if(window.parent!==window&&window.parent.nbResize){window.parent.nbResize();setTimeout(window.parent.nbResize,120);}}catch(e){}
+  }
+  window.nlShow=show; window.nlCur=function(){return cur;};
+  document.addEventListener('click',function(e){
+    var a=e.target.closest?e.target.closest('.nl-nav a'):null; if(!a) return;
+    e.preventDefault(); show(a.getAttribute('data-n'));
+    try{if(window.parent!==window&&window.parent.nbScroll){window.parent.nbScroll();return;}}catch(x){}
+    window.scrollTo(0,0);
+  });
+  window.addEventListener('beforeprint',function(){show(null);});
+  window.addEventListener('afterprint',function(){show(cur);});
+  show('1');
+})();
+</script>
 </body>
 </html>
