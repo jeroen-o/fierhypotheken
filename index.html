@@ -3598,7 +3598,7 @@ function syncMenu(){
 })();
 function nbResize(){
   var f=document.getElementById('nb-frame');
-  try{var d=f.contentDocument; if(d&&d.documentElement) f.style.height=(d.documentElement.scrollHeight+8)+'px';}catch(e){}
+  try{var d=f.contentDocument; if(d&&d.body) f.style.height=(Math.ceil(d.body.getBoundingClientRect().height)+8)+'px';}catch(e){}
 }
 function nbWide(on){
   var f=document.getElementById('nb-frame'), d=null; try{d=f.contentDocument;}catch(e){}
