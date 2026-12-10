@@ -454,7 +454,7 @@ color:var(--ink);text-decoration:none;box-shadow:var(--shadow)}
 </style></head>
 <body>
 <div class="wrap">
-  <a class="brand" href="#" onclick="showMainTab('basis');try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}return false;" aria-label="Fierhypotheken, naar de startpagina"><img src="logo/fierhypotheken-logo.png" alt="Fier hypotheken" width="212" height="44"></a>
+  <a class="brand" href="#" onclick="showMainTab('basis');try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}return false;" aria-label="Fierhypotheken, naar de startpagina"><img src="logo/fierhypotheken-logo.png" alt="Fier hypotheken" width="190" height="44"></a>
   <button class="mmenu-btn" id="mmenu-btn" type="button" aria-expanded="false" aria-controls="maintabs" aria-label="Menu openen of sluiten">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     <span class="mm-label" id="mm-label">Geldverstrekkers</span><span class="mm-car" aria-hidden="true">&#9660;</span>
@@ -3593,8 +3593,9 @@ document.getElementById('nb-copy').addEventListener('click',function(){
   if(!d||!d.body||!d.body.innerHTML){say('De nieuwsbrief is nog niet geladen. Probeer het zo opnieuw.',false);return;}
   var ok=false;
   nbWide(false); nbFilter(false);
+  var nbImgs=[]; try{d.querySelectorAll('img').forEach(function(im){var u=im.getAttribute('src'); if(u&&!/^(data:|https?:)/i.test(u)){nbImgs.push([im,u]); im.setAttribute('src',new URL(u,d.baseURI).href);}});}catch(e){}
   try{w.focus();var sel=w.getSelection();sel.removeAllRanges();var r=d.createRange();r.selectNodeContents(d.body);sel.addRange(r);ok=d.execCommand('copy');sel.removeAllRanges();}catch(e){}
-  setTimeout(function(){nbWide(true);nbFilter();nbResize();},50);
+  setTimeout(function(){nbImgs.forEach(function(x){x[0].setAttribute('src',x[1]);});nbWide(true);nbFilter();nbResize();},50);
   if(ok){say('Gekopieerd. Open een nieuw bericht in Outlook en plak met Ctrl+V (Mac: Cmd+V).',true);return;}
   if(navigator.clipboard&&window.ClipboardItem){
     navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([d.body.innerHTML],{type:'text/html'}),'text/plain':new Blob([d.body.innerText],{type:'text/plain'})})])
