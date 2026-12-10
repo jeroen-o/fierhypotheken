@@ -24,7 +24,9 @@
   .nl-nav a.on{background-color:#1D2632 !important;color:#ffffff !important;border-color:#1D2632 !important;}
   .nl-copy .nl-nav{display:none !important;}
   @media print{.nl-nav a.on{background-color:#ffffff !important;color:#1D2632 !important;border-color:#E8E2CF !important;}}
-  @media screen and (max-width:620px){
+  /* brede schermen: dezelfde breedte als op de site (de mail zelf blijft 640 px voor Outlook) */
+ @media screen and (min-width:900px){.wrap{width:100% !important;max-width:1020px !important;}.pad{padding-left:60px !important;padding-right:60px !important;}}
+ @media screen and (max-width:620px){
     .wrap{width:100% !important;}
     .pad{padding-left:20px !important;padding-right:20px !important;}
     .col{display:block !important;width:100% !important;padding:0 0 14px 0 !important;}
