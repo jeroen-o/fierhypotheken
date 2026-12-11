@@ -1,2 +1,22 @@
 User-agent: *
 Disallow: /
+
+# Alleen voor de voorvertoning (plaatje + tekst) bij het delen van een link.
+# Deze bots indexeren niets voor zoekmachines.
+User-agent: WhatsApp
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: LinkedInBot
+Allow: /
+
+User-agent: Slackbot
+Allow: /
+
+User-agent: TelegramBot
+Allow: /
